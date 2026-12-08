@@ -91,7 +91,7 @@ export default function App() {
     }, 1000);
 
     return () => clearTimeout(timer);
-  }, [quizSettings, questions, showScore, timeLeft, timeUp, isLightningMode, questionAnswered]);
+  }, [quizSettings, questions, showScore, timeLeft, timeUp, isLightningMode, questionAnswered, muted, playSound,stopAudio]);
 
   // Reset timer when question changes
   useEffect(() => {
@@ -115,7 +115,7 @@ export default function App() {
     }, 1000);
 
     return () => clearTimeout(timeoutId);
-  }, [timeUp, quizSettings, questions, currentIndex]);
+  }, [timeUp, quizSettings, questions, currentIndex, isLightningMode]);
 
   // Fetch questions once quizSettings is set
   useEffect(() => {

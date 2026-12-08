@@ -119,7 +119,7 @@ export default function HelpModal({ isOpen, onClose }) {
         <details>
           <summary>Can I submit a question to the Open Trivia Database?</summary>
           <p>
-            YES! You can do that <b><a href="https://opentdb.com/" target="_blank">here!</a></b>
+            YES! You can do that <b><a href="https://opentdb.com/" target="_blank" rel="noreferrer">here!</a></b>
           </p>
         </details>
       </div>

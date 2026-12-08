@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import AboutModal from "./AboutModal";
 import HelpModal from "./HelpModal";
+import ContactModal from "./ContactModal";
 
 export default function Nav({theme, onToggleTheme, showQuestionActions, onToggleMute, muted}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const menuRef = useRef(null);
 
   useEffect(() => {
@@ -106,8 +108,12 @@ export default function Nav({theme, onToggleTheme, showQuestionActions, onToggle
             <button
               type="button"
               className="optionsItem"
+              onClick={() => {
+                setContactOpen(true);
+                setMenuOpen(false)
+              }}
             >
-              Report a Bug
+              Contact
             </button>
 
             <button 
@@ -128,6 +134,11 @@ export default function Nav({theme, onToggleTheme, showQuestionActions, onToggle
       <HelpModal 
         isOpen={helpOpen}
         onClose={() => setHelpOpen(false)}
+      />
+
+      <ContactModal 
+        isOpen={contactOpen}
+        onClose={() => setContactOpen(false)}
       />
     </div>
   );

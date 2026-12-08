@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useCallback } from 'react';
 
 export default function useSound() {
   const sounds = useRef({
@@ -9,29 +9,29 @@ export default function useSound() {
     win: new Audio('/sounds/victory.wav'),
   });
 
-  const stopAudio = (soundName) => {
+  const stopAudio = useCallback((soundName) => {
     const audio = sounds.current[soundName];
     if (audio) {
       audio.pause();
       audio.currentTime = 0;
     }
-  };
+  }, []);
 
-  const stopAllSounds = () => {
+  const stopAllSounds = useCallback(() => {
     Object.values(sounds.current).forEach((audio) => {
       audio.pause();
       audio.currentTime = 0;
     });
-  };
+  }, []);
 
-  const playSound = (soundName) => {
+  const playSound = useCallback((soundName) => {
     const audio = sounds[soundName];
     if (!audio) return;
     stopAudio(soundName);
     sounds.current[soundName]?.play().catch((error) => {
       console.error(`Could not play ${soundName}: `, error);
     });
-  };
+  }, [stopAudio]);
 
   return { playSound, stopAudio, stopAllSounds };
 }
