@@ -1,4 +1,4 @@
-.replay-modal-overlay {
+.modal-overlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.85);
@@ -17,7 +17,7 @@
   }
 }
 
-.replay-modal {
+.modal {
   background-color: #412b6b;
   color: #e1e1ff;
   border: 5px solid #e1e1ff;
@@ -27,14 +27,58 @@
   text-align: center;
   box-sizing: border-box;
   outline: none;
-  
+  max-height: 70vh;
+  overflow: auto;
 }
 
-.replay-modal p {
+.replay {
   margin-bottom: 50px;
 }
 
-.replay-modal-buttons {
+.modal-list {
+  text-align: left;
+}
+
+.modal p, h3, summary {
+  text-align: left !important;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+.fs-email, .fs-name, .fs-message {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 5px;
+}
+
+label.fs-message::after {
+  content: "*";
+  color: red;
+  margin-left: 5px;
+}
+
+textarea.fs-message{
+  min-height: 45px;
+  border-radius: 10px;
+  border: 1px, solid #ccc;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 1 rem;
+  resize: vertical;
+}
+
+form button {
+  margin-top: 15px;
+}
+
+.modal summary {
+  font-weight: bold;
+}
+
+.modal-buttons {
   display: flex;
   justify-content: center;
   gap: 12px;
@@ -54,12 +98,12 @@
 }
 
 @media (max-width: 834px) {
-  .replay-modal-overlay {
+  .modal-overlay {
   align-items: flex-start;
   padding-top: 166px; 
   }
 
-  .replay-modal {
+  .modal {
     width: min(320px, 90vw);
     padding: 20px 16px;
   }
