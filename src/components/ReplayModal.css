@@ -52,7 +52,7 @@
   margin-bottom: 20px;
 }
 
-details {
+.help-faqs details {
   margin-bottom: 20px;
 }
 
@@ -76,10 +76,10 @@ label.fs-message::after {
 textarea.fs-message{
   min-height: 45px;
   border-radius: 10px;
-  border: 1px, solid #ccc;
+  border: 1px, solid, #ccc;
   box-sizing: border-box;
   font-family: inherit;
-  font-size: 1 rem;
+  font-size: 1rem;
   resize: vertical;
 }
 

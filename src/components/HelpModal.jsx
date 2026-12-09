@@ -24,7 +24,7 @@ export default function HelpModal({ isOpen, onClose }) {
       <h3>Help & FAQs</h3>
 
       <div className='help-faqs'>
-        <p className='faq-instructions'>Select a question below to reveal the answer</p>
+        <p className='faq-instructions'>Select a question below to reveal the answer.</p>
         <details>
           <summary>Why won't my quiz start?</summary>
           <p>
