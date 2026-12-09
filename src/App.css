@@ -46,8 +46,16 @@ body {
   padding-inline: 15px;
 }
 
+.menu-backdrop {
+  position:fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 20;
+}
+
 .optionsMenu {
   position: relative;
+  z-index: 30;
 }
 
 .optionsToggle {

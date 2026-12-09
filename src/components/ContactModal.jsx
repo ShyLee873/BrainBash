@@ -47,7 +47,7 @@ export default function ContactModal({ isOpen, onClose }) {
             </label>
             <input
               id='name' 
-              type="name" 
+              type="text" 
               className='fs-name'
               name='name'
               placeholder=' optional'

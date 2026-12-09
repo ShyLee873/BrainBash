@@ -46,6 +46,14 @@ export default function Nav({theme, onToggleTheme, showQuestionActions, onToggle
         )}
       </div>
 
+        {menuOpen && (
+          <div
+            className="menu-backdrop"
+            onClick={() => setMenuOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
       <div className="optionsMenu" ref={menuRef}>
         <button
           type="button"
@@ -55,7 +63,7 @@ export default function Nav({theme, onToggleTheme, showQuestionActions, onToggle
           aria-label="Open options menu"
           onClick={() => setMenuOpen((prev) => !prev)}
         >
-          <span className="optionsIcon">☀</span>
+          <span className="optionsIcon">☰</span>
           <span className={`caret ${menuOpen ? "open" : ""}`}>▾</span>
         </button>
 
@@ -115,14 +123,6 @@ export default function Nav({theme, onToggleTheme, showQuestionActions, onToggle
             >
               Contact
             </button>
-
-            <button 
-              type="button" 
-              className="optionClose" 
-              onClick={() => setMenuOpen(true)}
-            >
-              ❌
-              </button>
           </div>
         )}
       </div>
