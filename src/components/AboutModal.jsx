@@ -48,7 +48,7 @@ export default function AboutModal({ isOpen, onClose }){
           Phoenix backend for multiplayer game coordination
         </li>
         <li>
-          Shareable room codes with no account or authorization required
+          Shareable room codes with no authentication required
         </li>
         <li>
           Temporary server-side game state managed with Elixir processes
@@ -57,7 +57,7 @@ export default function AboutModal({ isOpen, onClose }){
           Phoenix Channels and PubSub for real-time player updates
         </li>
         <li>
-          Synchronized questions, answers, scroes and game state
+          Synchronized questions, answers, scores and game state
         </li>
         <li>
           Multiplayer chat

@@ -7,7 +7,7 @@ export default function HelpModal({ isOpen, onClose }) {
     <Modal
       isOpen={isOpen}
       onRequestClose={onClose}
-      contentLable = 'BrainBash Help'
+      contentLabel = 'BrainBash Help'
       className='modal'
       overlayClassName='modal-overlay'
       shouldCloseOnOverlayClick={true}
@@ -24,6 +24,7 @@ export default function HelpModal({ isOpen, onClose }) {
       <h3>Help & FAQs</h3>
 
       <div className='help-faqs'>
+        <p className='faq-instructions'>Select a question below to reveal the answer.</p>
         <details>
           <summary>Why won't my quiz start?</summary>
           <p>
@@ -39,10 +40,16 @@ export default function HelpModal({ isOpen, onClose }) {
         </details>
 
         <details>
-          <summary> Why am I seeing a question I've seen before?</summary>
+          <summary>Why am I seeing a question I've seen before?</summary>
           <p>
             Questions are supplied by the Open Trivia Database, so repeats can occasionally happen between games. BrainBash does not currently keep a permanent history of every question you've played.
           </p>
+        </details>
+
+        <details>
+          <summary>Why do some questions still feel difficult when I select Easy?</summary>
+          <p>BrainBash gets its questions and difficulty ratings from the Open Trivia Database, which has been built over time by many, many contributors. Because different people have different ideas about what counts as “easy,” the difficulty ratings can be a little subjective. A question that feels obvious to one person might be wildly obscure to someone else.</p>
+          <p>In other words: BrainBash may have selected “Easy,” but obscure facts occasionally choose violence.</p>
         </details>
 
         <details>

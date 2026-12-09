@@ -17,7 +17,7 @@ export default function ContactModal({ isOpen, onClose }) {
     <Modal
       isOpen={isOpen}
       onRequestClose={handleClose}
-      contentLabel='Report a bug'
+      contentLabel='Contact BrainBash'
       className='modal'
       overlayClassName='modal-overlay'
       shouldCloseOnOverlayClick={true}
@@ -26,7 +26,7 @@ export default function ContactModal({ isOpen, onClose }) {
         type='button'
         className='modal-close'
         onClick={handleClose}
-        aria-label='Close report modal'
+        aria-label='Close contact form'
       >
         ❌
       </button>
@@ -47,7 +47,7 @@ export default function ContactModal({ isOpen, onClose }) {
             </label>
             <input
               id='name' 
-              type="name" 
+              type="text" 
               className='fs-name'
               name='name'
               placeholder=' optional'

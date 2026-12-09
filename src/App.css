@@ -46,8 +46,16 @@ body {
   padding-inline: 15px;
 }
 
+.menu-backdrop {
+  position:fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 20;
+}
+
 .optionsMenu {
   position: relative;
+  z-index: 30;
 }
 
 .optionsToggle {
@@ -405,10 +413,6 @@ body {
   text-decoration-thickness: 2px;
 }
 
-.optionClose {
-  display: none;
-}
-
 @media (max-width: 1024px) {
   .header {
     margin-bottom: 20px;
@@ -554,15 +558,5 @@ body {
     margin-bottom: 20px;
     padding: 26px;
     width: 154px;
-  }
-
-  .optionClose {
-    display: block;
-    position: absolute;
-    top: 35px;
-    right: 25px;
-    background-color: transparent;
-    border: none;
-    font-size: 20px;;
   }
 }
