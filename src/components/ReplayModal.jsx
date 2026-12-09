@@ -17,7 +17,7 @@ export default function ReplayModal({ isOpen, onClose, onReplaySame, onNewQuiz }
       <button className='modal-close' onClick={onClose}>❌</button>
 
       <h2>Quick question...</h2>
-      <p className='replay'>Replay with the same settings or start a new quiz?</p>
+      <p>Replay with the same settings or start a new quiz?</p>
       
       <div className='modal-buttons'>
         <button className='replay' onClick={onReplaySame}>Replay</button>

@@ -43,6 +43,37 @@
   text-align: left !important;
 }
 
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+.fs-email, .fs-name, .fs-message {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 5px;
+}
+
+label.fs-message::after {
+  content: "*";
+  color: red;
+  margin-left: 5px;
+}
+
+textarea.fs-message{
+  min-height: 45px;
+  border-radius: 10px;
+  border: 1px, solid #ccc;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 1 rem;
+  resize: vertical;
+}
+
+form button {
+  margin-top: 15px;
+}
+
 .modal summary {
   font-weight: bold;
 }

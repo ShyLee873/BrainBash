@@ -66,7 +66,7 @@ export default function Nav({theme, onToggleTheme, showQuestionActions, onToggle
               className="optionsItem"
               onClick={() => {
                 onToggleTheme();
-                setMenuOpen(false);
+                setMenuOpen(true);
               }}
             >
               {theme === "dark" ? "Light Mode 🌞" : "Dark Mode 🌙"}
@@ -77,7 +77,7 @@ export default function Nav({theme, onToggleTheme, showQuestionActions, onToggle
               className="optionsItem"
               onClick={() => {
                 onToggleMute();
-                setMenuOpen(false);
+                setMenuOpen(true);
               }}
             >
               {muted ? "Unmute 🔈" : "Mute 🔇"}
@@ -119,7 +119,7 @@ export default function Nav({theme, onToggleTheme, showQuestionActions, onToggle
             <button 
               type="button" 
               className="optionClose" 
-              onClick={() => {setMenuOpen(false)}}
+              onClick={() => setMenuOpen(true)}
             >
               ❌
               </button>
@@ -128,17 +128,26 @@ export default function Nav({theme, onToggleTheme, showQuestionActions, onToggle
       </div>
       <AboutModal
         isOpen={aboutOpen}
-        onClose={() => setAboutOpen(false)}
+        onClose={() => {
+          setAboutOpen(false);
+          setMenuOpen(true);
+        }}
       />
 
       <HelpModal 
         isOpen={helpOpen}
-        onClose={() => setHelpOpen(false)}
+        onClose={() => {
+          setHelpOpen(false);
+          setMenuOpen(true);
+        }}
       />
 
       <ContactModal 
         isOpen={contactOpen}
-        onClose={() => setContactOpen(false)}
+        onClose={() => {
+          setContactOpen(false);
+          setMenuOpen(true);
+        }}
       />
     </div>
   );

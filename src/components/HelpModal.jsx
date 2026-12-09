@@ -1,4 +1,3 @@
-import React from 'react';
 import Modal from 'react-modal';
 
 Modal.setAppElement('#root');
@@ -22,7 +21,7 @@ export default function HelpModal({ isOpen, onClose }) {
         ❌
       </button>
 
-      <h2>Help & FAQs</h2>
+      <h3>Help & FAQs</h3>
 
       <div className='help-faqs'>
         <details>
@@ -105,14 +104,14 @@ export default function HelpModal({ isOpen, onClose }) {
         <details>
           <summary>Something is genuinely broken. What should I do?</summary>
           <p>
-            Use <b>Report A Bug</b> and tell me what happened, what you were doing when it happened, and which game mode you were using if you remember. You can optionally leave your email if you'd like a response.
+            Use the form accessed by tapping the "Contact" option in the menu to tell me what happened, what you were doing when it happened, and which game mode you were using if you remember. You can optionally leave your name and email if you'd like a response.
           </p>
         </details>
 
         <details>
           <summary>What if I have a suggestion for improvements?</summary>
           <p>
-            You can use <b>Report a Bug</b> to suggest anything you think would make BrainBash better. 
+            You can use the form accessed by tapping the "Contact" option in the menu to suggest anything you think would make BrainBash better. 
           </p>
         </details>
 
