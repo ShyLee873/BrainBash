@@ -76,7 +76,7 @@ label.fs-message::after {
 textarea.fs-message{
   min-height: 45px;
   border-radius: 10px;
-  border: 1px, solid, #ccc;
+  border: 1px solid #ccc;
   box-sizing: border-box;
   font-family: inherit;
   font-size: 1rem;
