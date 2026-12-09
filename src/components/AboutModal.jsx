@@ -48,7 +48,7 @@ export default function AboutModal({ isOpen, onClose }){
           Phoenix backend for multiplayer game coordination
         </li>
         <li>
-          Shareable room codes with authentication required
+          Shareable room codes with no authentication required
         </li>
         <li>
           Temporary server-side game state managed with Elixir processes
