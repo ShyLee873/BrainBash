@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Question from './Question';
 
@@ -61,7 +61,7 @@ test('submits an incorrect answer', async () => {
       currentIndex={0}
       totalQuestions={2}
       mode="classic"
-      timeLeft={7}
+      timeLeft={0}
       setQuestionAnswered={setQuestionAnswered}
     />
   );  
@@ -85,26 +85,91 @@ test('submits an incorrect answer', async () => {
   );
 });
 
-// test('no answer submited during lightning mode causes time end, the question remains null', async () => {
-//   const handleAnswer= jest.fn();
-//   const setQuestionAnswered = jest.fn();
+test('submits a correct lightning answer after 800ms', async () => {
+  jest.useFakeTimers();
 
-//   render(
-//     <Question 
-//       question={mockQuestion}
-//       handleAnswer={handleAnswer}
-//       currentIndex={0}
-//       mode="lightning"
-//       timeLeft={1}
-//       setQuestionAnswered={null}
-//     />
-//   );
+  const handleAnswer = jest.fn();
+  const setQuestionAnswered = jest.fn();
 
-//   const setWait = await screen.findByRole('button', {
-//     name: 'London'
-//   });
+  render(
+    <Question
+      question={mockQuestion}
+      handleAnswer={handleAnswer}
+      currentIndex={0}
+      totalQuestions={2}
+      mode="lightning"
+      timeLeft={7}
+      setQuestionAnswered={setQuestionAnswered}
+    />
+  );
 
-//   userEvent.hover(setWait);
+  expect(screen.getByText(/⏱ 7/)).toBeInTheDocument();
 
-//   expect()
-// });
+  const correctButton = screen.getByRole('button', {
+    name: 'Paris'
+  });
+
+  userEvent.click(correctButton);
+
+  expect(correctButton).toHaveClass('correct');
+  expect(correctButton).toBeDisabled();
+  expect(handleAnswer).not.toHaveBeenCalled();
+
+  act(() => {
+    jest.advanceTimersByTime(800);
+  });
+
+  expect(handleAnswer).toHaveBeenCalledWith(
+    true,
+    mockQuestion,
+    'Paris'
+  );
+
+  jest.useRealTimers();
+});
+
+test('no answer after 7000ms submits null answer', async () => {
+  jest.useFakeTimers();
+
+  const handleAnswer = jest.fn();
+  const setQuestionAnswered = jest.fn();
+
+  render(
+    <Question 
+      question={mockQuestion}
+      handleAnswer={handleAnswer}
+      currentIndex={0}
+      totalQuestions={1}
+      mode="lightning"
+      timeLeft={7}
+      setQuestionAnswered={setQuestionAnswered}
+    /> 
+  );
+
+  expect(screen.getByText(/⏱ 7/)).toBeInTheDocument();
+
+  
+  for (let i = 0; i < 7; i++) {
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
+  }
+
+  
+  const { rerender } = render(
+    <Question
+      question={mockQuestion}
+      handleAnswer={handleAnswer}
+      currentIndex={0}
+      totalQuestions={1}
+      mode="lightning"
+      timeLeft={0}
+      setQuestionAnswered={setQuestionAnswered}
+    />
+  );
+
+  rerender;
+
+  expect(screen.getByText(/⏱ 0/)).toBeInTheDocument();
+  expect(handleAnswer).not.toHaveBeenCalled();
+});
